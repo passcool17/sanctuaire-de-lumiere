@@ -72,7 +72,8 @@ function makeCourtyardGrid() {
 
       // Central sandstone path
       if (r >= 2 && r <= 11 && (c === 9 || c === 10)) t = 4;
-      if (r === 8 && c >= 5 && c <= 14) t = 4;
+      // Horizontal crossbar in the UPPER third: upright cross, never inverted.
+      if ((r === 4 || r === 5) && c >= 5 && c <= 14) t = 4;
       // 2x2 SNES fountain on left (cols 3-4, rows 5-6)
       if (c === 3 && r === 5) t = 96;
       if (c === 4 && r === 5) t = 97;

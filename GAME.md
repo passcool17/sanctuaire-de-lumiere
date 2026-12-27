@@ -20,6 +20,7 @@ Jeu d'action-aventure 2D en pixel-art 16-bit chaleureux (inspiration *A Link to 
   - Balises Open Graph + Twitter Card avec `og-preview.png` 1200×630.
 - **Ce qui reste faible / non testé :**
   - Combat simple (pas de bouclier ni de coup chargé).
+- Parvis : la barre horizontale du chemin de pierre est dans le tiers supérieur (rangées 4–5), croix droite, pas inversée.
   - Glissement de caméra SNES (~300 ms) entre les salles, ajouté en v0.2.0.
   - Pas testé sur le vrai Samsung Galaxy S20 FE ; audio non écouté à l'oreille.
 
