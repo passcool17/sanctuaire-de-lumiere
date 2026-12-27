@@ -48,5 +48,6 @@
   "promptTalk": "Talk",
   "promptOpen": "Open",
   "promptUnlock": "Unlock",
-  "promptClaim": "Claim Relic"
+  "promptClaim": "Claim Relic",
+  "hudLife": "— LIFE —"
 }

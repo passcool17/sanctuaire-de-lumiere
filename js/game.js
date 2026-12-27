@@ -2,7 +2,9 @@ import { createMoveInput, screenRelative2D } from '../vendor/touch-controls/touc
 import { RetroAudio } from './audio.js';
 import { buildRooms, SOLID_TILES, TILE_SIZE, ROOM_COLS, ROOM_ROWS, ROOM_W, ROOM_H } from './rooms.js';
 
-const VERSION = '0.2.0';
+const VERSION = '0.3.0';
+const VIEW_W = 256; // SNES 256x224 framing: 16x14 tiles
+const VIEW_H = 224;
 const SNES = 'assets/snes16';
 const HERO_COLS = 5; // Idle, Walk1, Walk2, SwordSwing, Hurt
 const DIR_ROW = { DOWN: 0, UP: 1, LEFT: 2, RIGHT: 3 };
@@ -30,6 +32,7 @@ const audio = new RetroAudio();
 let moveInput = null;
 let phaserGame = null;
 let activeScene = null;
+let hasBigTree = false;
 
 const dom = {
   titleOverlay: document.getElementById('title-overlay'),
@@ -67,6 +70,8 @@ function updateStaticUIText() {
   dom.btnAttack.querySelector('.act-lbl').textContent = t('btnAttack');
   dom.btnInteract.querySelector('.act-lbl').textContent = t('btnInteract');
   dom.keyPill.querySelector('.key-lbl').textContent = t('hudKey');
+  const lifeLbl = document.getElementById('hud-life-lbl');
+  if (lifeLbl) lifeLbl.textContent = t('hudLife');
   const isTouch = window.matchMedia('(pointer: coarse)').matches || window.innerWidth <= 920;
   dom.controlsHint.textContent = isTouch ? t('controlsMobile') : t('controlsDesktop');
   if (activeScene) {
@@ -104,6 +109,7 @@ class AdventureScene extends Phaser.Scene {
     this.load.spritesheet('wisp', SNES + '/enemy_wisp.png', { frameWidth: 24, frameHeight: 24 });
     this.load.spritesheet('bat', SNES + '/enemy_bat.png', { frameWidth: 24, frameHeight: 24 });
     this.load.image('halo', SNES + '/light_halo.png');
+    if (hasBigTree) this.load.image('tree_big', SNES + '/tree_big.png');
   }
 
   create() {
@@ -120,6 +126,18 @@ class AdventureScene extends Phaser.Scene {
         state: this.gameState,
         version: VERSION,
         transitioning: !!this.transitionLock,
+        camera: {
+          zoom: this.cameras.main.zoom,
+          scrollX: Math.round(this.cameras.main.scrollX * 10) / 10,
+          scrollY: Math.round(this.cameras.main.scrollY * 10) / 10,
+          viewW: this.scale.width,
+          viewH: this.scale.height,
+          tilesWide: Math.round((this.scale.width / this.cameras.main.zoom / 16) * 10) / 10,
+          tilesTall: Math.round((this.scale.height / this.cameras.main.zoom / 16) * 10) / 10,
+          following: !!this.cameras.main._follow,
+          bigTree: this.textures.exists('tree_big'),
+          bigTreeSource: hasBigTree ? 'assets/snes16/tree_big.png' : 'fallback',
+        },
         slides: this.slideDoneCount || 0,
         lang: currentLang,
         muted: audio.muted,
@@ -336,16 +354,18 @@ class AdventureScene extends Phaser.Scene {
     }
 
     if (room.trees) {
+      this.ensureBigTreeTexture();
       for (const tr of room.trees) {
-        const bx = tr.col * TILE_SIZE + 8;
-        const by = tr.row * TILE_SIZE + 8;
-        const t1 = this.add.image(bx, by, 'tiles', 57).setDepth(15);
-        const t2 = this.add.image(bx + 16, by, 'tiles', 58).setDepth(15);
-        const t3 = this.add.image(bx, by + 16, 'tiles', 59).setDepth(3);
-        const t4 = this.add.image(bx + 16, by + 16, 'tiles', 60).setDepth(3);
-        this.roomLayerGroup.addMultiple([t1, t2, t3, t4]);
-        const col = this.wallGroup.create(bx + 8, by + 16, 'tiles', 59).setVisible(false);
-        col.body.setSize(22, 16);
+        // 64x64 (4x4 tiles). tr.col/tr.row is the top-left tile of the big tree.
+        const left = tr.col * TILE_SIZE;
+        const top = tr.row * TILE_SIZE;
+        const cx = left + 32;
+        const baseY = top + 64;
+        const tree = this.add.image(cx, baseY, 'tree_big').setOrigin(0.5, 1).setDepth(baseY);
+        this.roomLayerGroup.add(tree);
+        // Manifest footprint: trunk/roots at (24,50) 16x12 inside the 64x64 sprite.
+        const col = this.wallGroup.create(left + 32, top + 56, 'tiles', 59).setVisible(false);
+        col.body.setSize(16, 12);
         col.refreshBody();
       }
     }
@@ -507,6 +527,7 @@ class AdventureScene extends Phaser.Scene {
     }
     this.heroHalo.setAlpha(room.theme === 'temple' ? 0.42 : 0.12);
     this.heroHalo.setScale(room.theme === 'temple' ? 1.15 : 0.9);
+    if (!this.transitionLock) this.bindRoomCamera(true);
 
     this.heroColliders.push(this.physics.add.collider(this.hero, this.wallGroup));
     if (this.pushBlock) {
@@ -537,6 +558,33 @@ class AdventureScene extends Phaser.Scene {
 
   }
 
+
+  ensureBigTreeTexture() {
+    if (this.textures.exists('tree_big')) return;
+    const src = this.textures.get('tiles').getSourceImage();
+    const canvas = this.textures.createCanvas('tree_big', 64, 64);
+    const ctx = canvas.getContext();
+    ctx.imageSmoothingEnabled = false;
+    const parts = [[57, 0, 0], [58, 16, 0], [59, 0, 16], [60, 16, 16]];
+    for (const [idx, dx, dy] of parts) {
+      const sx = (idx % 16) * 16;
+      const sy = Math.floor(idx / 16) * 16;
+      ctx.drawImage(src, sx, sy, 16, 16, dx * 2, dy * 2, 32, 32);
+    }
+    canvas.refresh();
+  }
+
+  bindRoomCamera(snap) {
+    const cam = this.cameras.main;
+    cam.setRoundPixels(true);
+    cam.setZoom(1);
+    cam.setBounds(0, 0, ROOM_W, ROOM_H);
+    if (this.hero) {
+      cam.startFollow(this.hero, true, 0.16, 0.16);
+      if (snap) cam.centerOn(this.hero.x, this.hero.y);
+    }
+  }
+
   syncHeroOutline() {
     if (!this.heroOutline || !this.hero) return;
     for (const o of this.heroOutline) {
@@ -559,11 +607,18 @@ class AdventureScene extends Phaser.Scene {
   slideToRoom(exit, dir) {
     this.transitionLock = true;
     this.hero.setVelocity(0, 0);
+    const cam = this.cameras.main;
+    const oldScrollX = cam.scrollX;
+    const oldScrollY = cam.scrollY;
+    cam.stopFollow();
     let oldRT = null;
     try { oldRT = this.captureView(); } catch (_) { oldRT = null; }
     this.loadRoom(exit.to, exit.spawnX, exit.spawnY, true);
+    cam.stopFollow();
+    cam.setScroll(oldScrollX, oldScrollY);
     if (!oldRT) {
       this.transitionLock = false;
+      this.bindRoomCamera(true);
       return;
     }
     let newRT = null;
@@ -571,6 +626,7 @@ class AdventureScene extends Phaser.Scene {
     if (!newRT) {
       oldRT.destroy();
       this.transitionLock = false;
+      this.bindRoomCamera(true);
       return;
     }
     const off = {
@@ -589,6 +645,7 @@ class AdventureScene extends Phaser.Scene {
       newRT.destroy();
       this.transitionLock = false;
       this.slideDoneCount = (this.slideDoneCount || 0) + 1;
+      this.bindRoomCamera(false);
     };
     this.tweens.add({ targets: oldRT, x: -off.x, y: -off.y, duration: SLIDE_MS, ease: 'Sine.easeInOut' });
     this.tweens.add({ targets: newRT, x: 0, y: 0, duration: SLIDE_MS, ease: 'Sine.easeInOut', onComplete: finish });
@@ -956,6 +1013,12 @@ class AdventureScene extends Phaser.Scene {
     }
 
     this.syncHeroOutline();
+    if (this.hero) {
+      this.hero.setDepth(this.hero.y);
+      if (this.heroOutline) {
+        for (const o of this.heroOutline) o.spr.setDepth(this.hero.y - 0.1);
+      }
+    }
 
     if (this.gameState !== 'playing' || this.transitionLock) {
       if (this.hero) this.hero.setVelocity(0, 0);
@@ -1068,6 +1131,10 @@ async function boot() {
   ]);
   STRINGS.en = en;
   STRINGS.fr = fr;
+  try {
+    const man = await fetch(SNES + '/manifest.json').then(r => r.ok ? r.text() : '');
+    hasBigTree = man.includes('tree_big.png');
+  } catch (_) { hasBigTree = false; }
 
   moveInput = createMoveInput({
     element: dom.joyEl,
@@ -1122,8 +1189,8 @@ async function boot() {
   phaserGame = new Phaser.Game({
     type: Phaser.AUTO,
     parent: 'game-stage',
-    width: ROOM_W,
-    height: ROOM_H,
+    width: VIEW_W,
+    height: VIEW_H,
     pixelArt: true,
     antialias: false,
     roundPixels: true,

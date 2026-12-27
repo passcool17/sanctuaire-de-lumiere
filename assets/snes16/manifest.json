@@ -1,6 +1,6 @@
 {
   "pack": "Sanctuaire de Lumière - SNES 16-bit Pixel Art Pack (ALTTP Style)",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "Atelier assets · 2D & 3D (for PassCool_17)",
   "license": "CC0-1.0",
   "source": "Original pixel art created for Sanctuaire de Lumière",
@@ -154,6 +154,15 @@
         "frameRate": 3,
         "repeat": -1
       }
+    },
+    "courtyardFoliageUpdate": {
+      "0": "flat calm grass, no speckles",
+      "1": "flat grass + crisp dark-outlined 3-blade tufts",
+      "2": "flat grass + bold dark-outlined white 4-petal flowers",
+      "3": "flat grass + pale-mint/white flowers + tuft",
+      "15": "plump dark-outlined courtyard hedge bush",
+      "57-60": "32x32 tree redrawn with bold outline and concentric canopy",
+      "note": "indices 0-99 unchanged; grass backgrounds of 64-71, 95, 96-99 flattened to match calm grass"
     }
   },
   "spritesheets": {
@@ -416,9 +425,18 @@
       "file": "tiles.png",
       "width": 256,
       "height": 128,
-      "bytes": 12471,
+      "bytes": 11419,
       "usage": "16x16 tileset (16x8 grid, 100 active tiles 0-99): courtyard grass/flowers/cobble/hedges/trees/fountain, 3/4 bevelled sanctuary walls, fluted pillars, stained glass, ornate locked gold door, carpet, floor shadows, interactive objects & pickups",
-      "source": "Original pixel art created for PassCool (Sanctuaire de Lumière)",
+      "source": "Original pixel art created for PassCool (Sanctuaire de Lumiere)",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "tree_big.png",
+      "width": 64,
+      "height": 64,
+      "bytes": 1449,
+      "usage": "64x64 big ALTTP courtyard tree (4x4 tiles), transparent, origin bottom-center, collision on trunk footprint",
+      "source": "Original pixel art created for PassCool (Sanctuaire de Lumiere)",
       "license": "CC0-1.0"
     },
     {
@@ -427,7 +445,7 @@
       "height": 96,
       "bytes": 3816,
       "usage": "24x24 Pilgrim-Knight hero spritesheet (5x4 grid: DOWN/UP/LEFT/RIGHT x Idle, Walk1, Walk2, SwordSwing, Hurt)",
-      "source": "Original pixel art created for PassCool (Sanctuaire de Lumière)",
+      "source": "Original pixel art created for PassCool (Sanctuaire de Lumiere)",
       "license": "CC0-1.0"
     },
     {
@@ -436,7 +454,7 @@
       "height": 24,
       "bytes": 345,
       "usage": "24x24 golden-white SNES sword slash crescent arc (4x1 frames)",
-      "source": "Original pixel art created for PassCool (Sanctuaire de Lumière)",
+      "source": "Original pixel art created for PassCool (Sanctuaire de Lumiere)",
       "license": "CC0-1.0"
     },
     {
@@ -445,7 +463,7 @@
       "height": 96,
       "bytes": 2049,
       "usage": "24x24 Elder Thomas NPC spritesheet (4x4 grid: DOWN/UP/LEFT/RIGHT x 4 idle/walk frames with sage robe, silver beard & staff)",
-      "source": "Original pixel art created for PassCool (Sanctuaire de Lumière)",
+      "source": "Original pixel art created for PassCool (Sanctuaire de Lumiere)",
       "license": "CC0-1.0"
     },
     {
@@ -454,7 +472,7 @@
       "height": 72,
       "bytes": 1964,
       "usage": "24x24 compact Temple Guardians spritesheet (6x3 grid: Stone Beetle, Shadow Wisp, Temple Bat x 4 move frames + Attack + Hurt)",
-      "source": "Original pixel art created for PassCool (Sanctuaire de Lumière)",
+      "source": "Original pixel art created for PassCool (Sanctuaire de Lumiere)",
       "license": "CC0-1.0"
     },
     {
@@ -463,7 +481,7 @@
       "height": 96,
       "bytes": 1852,
       "usage": "24x24 Stone Beetle Guardian full 4-dir spritesheet (5x4 grid: DOWN/UP/LEFT/RIGHT x 3 walk + Attack + Hurt)",
-      "source": "Original pixel art created for PassCool (Sanctuaire de Lumière)",
+      "source": "Original pixel art created for PassCool (Sanctuaire de Lumiere)",
       "license": "CC0-1.0"
     },
     {
@@ -472,7 +490,7 @@
       "height": 96,
       "bytes": 1547,
       "usage": "24x24 Shadow Wisp Guardian full 4-dir spritesheet (5x4 grid: DOWN/UP/LEFT/RIGHT x 3 hover + Attack + Hurt)",
-      "source": "Original pixel art created for PassCool (Sanctuaire de Lumière)",
+      "source": "Original pixel art created for PassCool (Sanctuaire de Lumiere)",
       "license": "CC0-1.0"
     },
     {
@@ -481,7 +499,7 @@
       "height": 96,
       "bytes": 1019,
       "usage": "24x24 Temple Bat Guardian full 4-dir spritesheet (5x4 grid: DOWN/UP/LEFT/RIGHT x 3 flap + Attack + Hurt)",
-      "source": "Original pixel art created for PassCool (Sanctuaire de Lumière)",
+      "source": "Original pixel art created for PassCool (Sanctuaire de Lumiere)",
       "license": "CC0-1.0"
     },
     {
@@ -490,7 +508,7 @@
       "height": 32,
       "bytes": 2115,
       "usage": "16x16 HUD & pickup icons (8x2 grid: Full/Half/Empty Hearts, Key, Coin, Sword, Lantern, Shield Crest, Chests, Relic pulse frames, Torch, Pot, Scroll)",
-      "source": "Original pixel art created for PassCool (Sanctuaire de Lumière)",
+      "source": "Original pixel art created for PassCool (Sanctuaire de Lumiere)",
       "license": "CC0-1.0"
     },
     {
@@ -499,18 +517,43 @@
       "height": 64,
       "bytes": 2489,
       "usage": "64x64 warm amber-gold radial torchlight/lantern additive glow",
-      "source": "Original pixel art created for PassCool (Sanctuaire de Lumière)",
+      "source": "Original pixel art created for PassCool (Sanctuaire de Lumiere)",
       "license": "CC0-1.0"
     },
     {
       "file": "preview-snes16.png",
-      "width": 1340,
-      "height": 1080,
-      "bytes": 157043,
+      "width": 1420,
+      "height": 1280,
+      "bytes": 146083,
       "usage": "Visual QA showcase: 2x Courtyard + Sanctuary Interior mockups rendered from tiles.png & sprites + 3x tileset & 2x sprite contact sheets",
-      "source": "Original pixel art created for PassCool (Sanctuaire de Lumière)",
+      "source": "Original pixel art created for PassCool (Sanctuaire de Lumiere)",
       "license": "CC0-1.0"
     }
   ],
-  "totalBytes": 186710
+  "totalBytes": 176147,
+  "sprites": {},
+  "tree_big": {
+    "file": "tree_big.png",
+    "width": 64,
+    "height": 64,
+    "tiles": "4x4 tiles of 16x16",
+    "transparent": true,
+    "origin": {
+      "x": 0.5,
+      "y": 1.0,
+      "note": "bottom-center of sprite, at the trunk/root base"
+    },
+    "collisionFootprint": {
+      "tiles": "2x1",
+      "pixels": {
+        "x": 24,
+        "y": 50,
+        "width": 16,
+        "height": 12
+      },
+      "note": "trunk and central roots at bottom center; canopy overhangs and is not solid"
+    },
+    "source": "Original pixel art created for PassCool (Sanctuaire de Lumiere)",
+    "license": "CC0-1.0"
+  }
 }

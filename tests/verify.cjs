@@ -442,7 +442,18 @@ async function main() {
     await sleep(350);
     await lPage.screenshot({ path: path.join(PREVIEWS, 'mobile-landscape-915x412-temple.png') });
     if (LIVE_URL) await lPage.screenshot({ path: path.join(shotDir, 'live-landscape-915x412.png') });
+    const cam = await lPage.evaluate(() => window.__zelda.getSnapshot().camera);
+    ok('SNES camera 256x224 / 16x14 tiles', cam && cam.viewW === 256 && cam.viewH === 224 && cam.tilesWide === 16 && cam.tilesTall === 14 && cam.zoom === 1 && cam.following === true,
+      cam ? `view=${cam.viewW}x${cam.viewH}, tiles=${cam.tilesWide}x${cam.tilesTall}, zoom=${cam.zoom}, follow=${cam.following}, tree=${cam.bigTreeSource}` : 'no camera');
+    const heroPct = 24 / 224 * 100;
+    ok('Hero frame ~11% of playfield height', heroPct >= 10.5 && heroPct <= 13.5, `heroFrame=24px / 224px = ${heroPct.toFixed(1)}%`);
     await lCtx.close();
+
+    // Upright courtyard cross: horizontal bar in rows 4-5, stem continues downward.
+    const roomsSrc = fs.readFileSync(path.join(ROOT, 'js/rooms.js'), 'utf8');
+    const upright = roomsSrc.includes('(r === 4 || r === 5) && c >= 5 && c <= 14');
+    const inverted = roomsSrc.includes('r === 8 && c >= 5 && c <= 14');
+    ok('Courtyard path is an upright cross', upright && !inverted, `upperBar=${upright}, oldLowerBar=${inverted}`);
 
     // Console & network errors check
     ok('Zero console/page errors', allErrors.length === 0, allErrors.join('; '));

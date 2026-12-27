@@ -27,28 +27,26 @@
 </head>
 <body>
   <div id="app-shell">
-    <header id="top-bar">
-      <div id="hud-left">
-        <div id="hud-hearts" aria-label="Hearts"></div>
-        <span id="hud-room">Parvis du Sanctuaire</span>
-        <div id="hud-inv">
-          <span class="snes-slot" id="slot-sword" title="Sword"><i class="hud-ico ico-sword" aria-hidden="true"></i></span>
-          <span class="snes-slot" id="slot-lantern" title="Lantern"><i class="hud-ico ico-lantern" aria-hidden="true"></i></span>
-          <span id="hud-key" class="snes-slot"><i class="hud-ico ico-key" aria-hidden="true"></i><span class="key-lbl">CLÉ</span></span>
-          <span id="hud-coins-wrap"><i class="hud-ico ico-coin" aria-hidden="true"></i><span id="hud-coins">0</span></span>
-        </div>
-        <span id="hud-version">v0.2.0</span>
-      </div>
-      <div id="top-actions">
-        <button id="btn-lang" class="top-btn" type="button">EN</button>
-        <button id="btn-mute" class="top-btn" type="button">Son : Oui</button>
-        <button id="btn-fs" class="top-btn" type="button">Plein écran</button>
-      </div>
-    </header>
 
     <main id="play-area">
       <div id="viewport-frame">
         <div id="game-stage"></div>
+        <header id="top-bar" aria-label="HUD">
+          <div id="hud-items">
+            <span class="snes-slot" id="slot-sword" title="Sword"><i class="hud-ico ico-sword" aria-hidden="true"></i></span>
+            <span class="snes-slot" id="slot-lantern" title="Lantern"><i class="hud-ico ico-lantern" aria-hidden="true"></i></span>
+          </div>
+          <div id="hud-inv">
+            <span id="hud-key" class="snes-slot"><i class="hud-ico ico-key" aria-hidden="true"></i><span class="key-lbl">CLÉ</span></span>
+            <span id="hud-coins-wrap"><i class="hud-ico ico-coin" aria-hidden="true"></i><span id="hud-coins">0</span></span>
+            <span id="hud-room">Parvis du Sanctuaire</span>
+          </div>
+          <div id="hud-life">
+            <span id="hud-life-lbl">— VIE —</span>
+            <div id="hud-hearts" aria-label="Hearts"></div>
+          </div>
+          <span id="hud-version">v0.3.0</span>
+        </header>
 
         <!-- Title Screen Overlay -->
         <section id="title-overlay" class="overlay">
@@ -115,6 +113,11 @@
     </main>
 
     <footer id="controls-hint"></footer>
+    <div id="top-actions">
+      <button id="btn-lang" class="top-btn" type="button">EN</button>
+      <button id="btn-mute" class="top-btn" type="button">Son : Oui</button>
+      <button id="btn-fs" class="top-btn" type="button">Plein écran</button>
+    </div>
   </div>
 
   <script src="vendor/phaser.min.js"></script>

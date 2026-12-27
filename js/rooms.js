@@ -121,8 +121,8 @@ export function buildRooms() {
     theme: 'courtyard',
     grid: makeCourtyardGrid(),
     trees: [
-      { col: 1, row: 2 }, { col: 17, row: 2 },
-      { col: 1, row: 10 }, { col: 17, row: 10 }
+      { col: 1, row: 2 }, { col: 15, row: 2 },
+      { col: 1, row: 9 }, { col: 15, row: 9 }
     ],
     torches: [
       { col: 7, row: 1 }, { col: 12, row: 1 }

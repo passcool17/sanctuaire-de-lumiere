@@ -48,5 +48,6 @@
   "promptTalk": "Parler",
   "promptOpen": "Ouvrir",
   "promptUnlock": "Déverrouiller",
-  "promptClaim": "Saisir la Relique"
+  "promptClaim": "Saisir la Relique",
+  "hudLife": "— VIE —"
 }

@@ -4,7 +4,7 @@
 
 A warm 16-bit pixel-art Zelda-like intro adventure built with **Phaser 3**, inspired by *A Link to the Past* and a dignified Christian sanctuary theme. Gameplay comes first.
 
-> **Status:** `v0.2.0` SNES 16-bit visual upgrade of the intro level. Not a finished game.
+> **Status:** `v0.3.0` SNES 16-bit visual upgrade of the intro level. Not a finished game.
 
 ## Features
 - **Warm 16-bit pixel art:** native `320×224` (`20×14` tiles of `16×16`), `pixelArt: true`, `antialias: false`, `roundPixels: true`, CSS `image-rendering: pixelated`, flickering additive torchlight and a hero lantern glow.
@@ -16,6 +16,9 @@ A warm 16-bit pixel-art Zelda-like intro adventure built with **Phaser 3**, insp
   5. **The Sealed Nave** (*Nef Scellée*) — opened with the Sanctuary Key; clear the guardians and claim the **Lantern Relic**.
 - **Bilingual (FR / EN):** strings live in `strings/en.json` and `strings/fr.json`. Default language is French, with a one-tap toggle.
 - **Controls:** keyboard (arrows/WASD, Space/J/Z sword, E/K/X interact, M mute), gamepad, and a mobile layout for 412×915 portrait and 915×412 landscape using the shared touch-controls module.
+- **SNES framing:** logical viewport `256×224` (16×14 tiles), camera follow bounded to the current room, `roundPixels` on.
+- **Top HUD overlay:** sword/lantern slots, key and coin counters, `— VIE —` / `— LIFE —` hearts, drawn over the top of the playfield.
+- **Big trees:** `assets/snes16/tree_big.png` (64×64) in the courtyard, trunk collision only, depth-sorted against the hero.
 - **SNES camera-slide room transitions** (~300 ms) that lock input only during the slide and release it afterwards.
 - **Procedural 16-bit Web Audio:** chiptune sound effects and a gentle loop, unlocked on the first gesture, with a mute button.
 

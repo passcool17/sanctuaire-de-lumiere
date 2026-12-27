@@ -175,7 +175,7 @@ html, body {
 #viewport-frame {
   position: relative;
   width: min(100%, 840px);
-  aspect-ratio: 320 / 224;
+  aspect-ratio: 256 / 224;
   max-height: 100%;
   background: #140f0c;
   border: 3px solid var(--border-gold);
@@ -435,4 +435,72 @@ html, body {
   #action-pad { order: 3; flex-direction: column; gap: 10px; flex-shrink: 0; }
   #btn-attack { width: 68px; height: 68px; }
   #btn-interact { width: 60px; height: 60px; margin-top: 0; }
+}
+
+/* v0.3.0: SNES HUD overlaid on the top of the playfield */
+#viewport-frame { aspect-ratio: 256 / 224; }
+#top-bar {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  width: auto;
+  max-width: none;
+  height: 28px;
+  padding: 1px 6px;
+  border-radius: 0;
+  border-width: 0 0 2px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  z-index: 12;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(28, 18, 12, 0.92), rgba(20, 13, 9, 0.78));
+}
+#hud-items, #hud-inv, #hud-life {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+#hud-life-lbl {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  color: #f5cb5c;
+  white-space: nowrap;
+}
+#top-bar .heart, #top-bar .hud-ico {
+  width: 16px;
+  height: 16px;
+  background-size: 128px 32px;
+}
+#top-bar .heart.half { background-position: -16px 0; }
+#top-bar .heart.empty { background-position: -32px 0; }
+#top-bar .ico-key { background-position: -48px 0; }
+#top-bar .ico-coin { background-position: -64px 0; }
+#top-bar .ico-sword { background-position: -80px 0; }
+#top-bar .ico-lantern { background-position: -96px 0; }
+#top-bar .snes-slot {
+  min-width: 20px;
+  height: 22px;
+  padding: 0 2px;
+  border-width: 1px;
+}
+#top-bar #hud-room { display: none; }
+#hud-version { display: none; }
+#top-actions {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  flex-shrink: 0;
+}
+@media (max-width: 600px) and (orientation: portrait) {
+  #top-bar { height: 26px; padding: 1px 4px; }
+  #top-bar .heart, #top-bar .hud-ico { width: 16px; height: 16px; background-size: 128px 32px; }
+  #top-bar .heart.half { background-position: -16px 0; }
+  #top-bar .heart.empty { background-position: -32px 0; }
+  #top-bar .ico-key { background-position: -48px 0; }
+  #top-bar .ico-coin { background-position: -64px 0; }
+  #top-bar .ico-sword { background-position: -80px 0; }
+  #top-bar .ico-lantern { background-position: -96px 0; }
+  #top-bar #hud-room { display: none; }
 }

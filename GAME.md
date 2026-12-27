@@ -11,17 +11,20 @@ Jeu d'action-aventure 2D en pixel-art 16-bit chaleureux (inspiration *A Link to 
 - **Tactile (Samsung Galaxy S20 FE — portrait 412×915 et paysage 915×412) :** pad virtuel partagé (haut = vers le haut de l'écran) + boutons **ÉPÉE** et **AGIR**. Mini-carte des 5 salles en portrait.
 - **Manette :** stick gauche via le module `touch-controls`.
 
-## État actuel (`v0.2.0` — prototype d'intro publié)
+## État actuel (`v0.3.0` — prototype d'intro publié)
 - Publié sur GitHub Pages : dépôt `passcool17/sanctuaire-de-lumiere` (nouveau dépôt, pas un fork).
 - **Ce qui marche :**
   - 5 salles jouables de bout en bout, jusqu'à l'écran de victoire (temps, pots, ennemis, cœurs) et Rejouer.
+  - Cadrage SNES `256×224` (16×14 tuiles), caméra qui suit le héros dans la salle.
+  - HUD en haut du terrain : objets, clé, `— VIE —` et cœurs.
+  - Grands arbres 64×64 (`tree_big.png`) dans le parvis, collision seulement sur le tronc.
   - Pixel-art 16-bit net, torches vacillantes, pots, dalle + bloc, coffre, porte verrouillée.
   - FR / EN (FR par défaut), audio Web Audio débloqué au premier geste, bouton muet.
   - Balises Open Graph + Twitter Card avec `og-preview.png` 1200×630.
 - **Ce qui reste faible / non testé :**
   - Combat simple (pas de bouclier ni de coup chargé).
 - Parvis : la barre horizontale du chemin de pierre est dans le tiers supérieur (rangées 4–5), croix droite, pas inversée.
-  - Glissement de caméra SNES (~300 ms) entre les salles, ajouté en v0.2.0.
+  - Glissement de caméra SNES (~300 ms) entre les salles, ajouté en v0.3.0.
   - Pas testé sur le vrai Samsung Galaxy S20 FE ; audio non écouté à l'oreille.
 
 ## Ressources et licences
