@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#140f0c" />
+  <title>Sanctuaire de Lumière</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23241a14'/%3E%3Cpath d='M16 4l3 9 9 3-9 3-3 9-3-9-9-3 9-3z' fill='%23f5cb5c'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="vendor/touch-controls/touch-controls.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app-shell">
+    <header id="top-bar">
+      <div id="hud-left">
+        <div id="hud-hearts" aria-label="Hearts"></div>
+        <span id="hud-room">Parvis du Sanctuaire</span>
+        <div id="hud-inv">
+          <span id="hud-key">🔑 <span class="key-lbl">CLÉ</span></span>
+          <span id="hud-coins-wrap">✦ <span id="hud-coins">0</span></span>
+        </div>
+      </div>
+      <div id="top-actions">
+        <button id="btn-lang" class="top-btn" type="button">EN</button>
+        <button id="btn-mute" class="top-btn" type="button">Son : Oui</button>
+        <button id="btn-fs" class="top-btn" type="button">Plein écran</button>
+      </div>
+    </header>
+
+    <main id="play-area">
+      <div id="viewport-frame">
+        <div id="game-stage"></div>
+
+        <!-- Title Screen Overlay -->
+        <section id="title-overlay" class="overlay">
+          <div class="emblem" aria-hidden="true">✦</div>
+          <h1 id="title-main">Sanctuaire de Lumière</h1>
+          <p id="title-sub">Aventure 16-bit · Niveau d'intro</p>
+          <div class="cta-row">
+            <button id="btn-play" class="primary-btn" type="button">Commencer</button>
+            <button id="title-lang" class="secondary-btn" type="button">English</button>
+          </div>
+          <p id="title-hint">Espace ou toucher</p>
+        </section>
+
+        <!-- Victory / Game Over Overlay -->
+        <section id="end-overlay" class="overlay hidden">
+          <div class="emblem" aria-hidden="true">✦</div>
+          <h2 id="end-title">Niveau d'intro réussi !</h2>
+          <p id="end-sub"></p>
+          <p id="end-motto"></p>
+          <div id="end-stats"></div>
+          <div class="cta-row">
+            <button id="btn-replay" class="primary-btn" type="button">Rejouer</button>
+          </div>
+        </section>
+
+        <!-- 16-bit Dialogue Box -->
+        <div id="dialog-box" class="hidden" role="dialog" aria-live="polite">
+          <div id="dialog-speaker"></div>
+          <div id="dialog-text"></div>
+        </div>
+
+        <!-- Transient Toast Banner -->
+        <div id="toast-banner" aria-live="polite"></div>
+      </div>
+
+      <!-- Compact 5-Room Sanctuary Mini-Map (visible on portrait handheld) -->
+      <div id="sanctuary-minimap" aria-label="Map">
+        <div class="mm-grid">
+          <div class="mm-cell" data-room="0,-1" title="Nave">✦</div>
+          <div class="mm-cell" data-room="1,-1" title="Vault">🔑</div>
+          <div class="mm-cell" data-room="0,0" title="Hall">🔥</div>
+          <div class="mm-cell" data-room="1,0" title="Switch">◈</div>
+          <div class="mm-cell visited active" data-room="0,1" title="Courtyard">🌿</div>
+          <div class="mm-empty"></div>
+        </div>
+      </div>
+
+      <!-- Mobile Handheld Touch Deck -->
+      <div id="touch-deck">
+        <div id="joyL" class="touch-pad" aria-label="Directional Pad">
+          <i></i>
+        </div>
+        <div id="action-pad">
+          <button id="btn-interact" class="act-btn" type="button" aria-label="Interact">
+            <span class="act-ico">✋</span>
+            <span class="act-lbl">AGIR</span>
+          </button>
+          <button id="btn-attack" class="act-btn" type="button" aria-label="Sword Attack">
+            <span class="act-ico">⚔</span>
+            <span class="act-lbl">ÉPÉE</span>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <footer id="controls-hint"></footer>
+  </div>
+
+  <script src="vendor/phaser.min.js"></script>
+  <script type="module" src="js/game.js"></script>
+</body>
+</html>
