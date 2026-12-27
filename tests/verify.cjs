@@ -53,6 +53,51 @@ async function moveKey(page, key, ms = 320) {
   await sleep(60);
 }
 
+// Direction probe: hold until the hero has clearly moved, or 1100 ms.
+// Headless SwiftShader under heavy box load can advance only a few pixels in 240 ms.
+async function probeKey(page, key, axis, sign, ms = 1100) {
+  const start = await page.evaluate(() => window.__zelda.getSnapshot().player);
+  await page.keyboard.down(key);
+  const t0 = Date.now();
+  let cur = start;
+  while (Date.now() - t0 < ms) {
+    await sleep(50);
+    cur = await page.evaluate(() => window.__zelda.getSnapshot().player);
+    const d = axis === 'x' ? cur.x - start.x : cur.y - start.y;
+    if (sign * d > 10) break;
+  }
+  await page.keyboard.up(key);
+  await sleep(80);
+  return page.evaluate(() => window.__zelda.getSnapshot().player);
+}
+
+async function probeTouch(cdp, page, dxFrac, dyFrac, axis, sign, ms = 1100) {
+  const pad = await page.evaluate(() => {
+    const r = document.getElementById('joyL').getBoundingClientRect();
+    return { x: r.left + r.width / 2, y: r.top + r.height / 2, r: r.width * 0.38 };
+  });
+  const start = await page.evaluate(() => window.__zelda.getSnapshot().player);
+  await cdp.send('Input.dispatchTouchEvent', {
+    type: 'touchStart',
+    touchPoints: [{ x: pad.x, y: pad.y, id: 1, radiusX: 8, radiusY: 8, force: 1 }],
+  });
+  await sleep(30);
+  await cdp.send('Input.dispatchTouchEvent', {
+    type: 'touchMove',
+    touchPoints: [{ x: pad.x + dxFrac * pad.r, y: pad.y + dyFrac * pad.r, id: 1, radiusX: 8, radiusY: 8, force: 1 }],
+  });
+  const t0 = Date.now();
+  while (Date.now() - t0 < ms) {
+    await sleep(50);
+    const cur = await page.evaluate(() => window.__zelda.getSnapshot().player);
+    const d = axis === 'x' ? cur.x - start.x : cur.y - start.y;
+    if (sign * d > 10) break;
+  }
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await sleep(80);
+  return page.evaluate(() => window.__zelda.getSnapshot().player);
+}
+
 async function moveTouch(cdp, page, dxFrac, dyFrac, ms = 320) {
   const pad = await page.evaluate(() => {
     const r = document.getElementById('joyL').getBoundingClientRect();
@@ -109,7 +154,7 @@ async function main() {
   const local = LIVE_URL ? null : await startServer();
   const srv = local ? local.srv : { close() {} };
   const baseUrl = LIVE_URL || `http://127.0.0.1:${local.port}/`;
-  const shotDir = LIVE_URL ? path.join(PREVIEWS, 'live') : PREVIEWS;
+  const shotDir = LIVE_URL ? path.join(PREVIEWS, 'live-v020') : PREVIEWS;
   fs.mkdirSync(shotDir, { recursive: true });
   console.log('Testing', baseUrl);
   const browser = await chromium.launch({
@@ -169,14 +214,10 @@ async function main() {
 
     // Keyboard 4-direction test
     const k0 = await page.evaluate(() => window.__zelda.getSnapshot().player);
-    await moveKey(page, 'ArrowUp', 240);
-    const kU = await page.evaluate(() => window.__zelda.getSnapshot().player);
-    await moveKey(page, 'ArrowDown', 240);
-    const kD = await page.evaluate(() => window.__zelda.getSnapshot().player);
-    await moveKey(page, 'ArrowLeft', 240);
-    const kL = await page.evaluate(() => window.__zelda.getSnapshot().player);
-    await moveKey(page, 'ArrowRight', 240);
-    const kR = await page.evaluate(() => window.__zelda.getSnapshot().player);
+    const kU = await probeKey(page, 'ArrowUp', 'y', -1);
+    const kD = await probeKey(page, 'ArrowDown', 'y', 1);
+    const kL = await probeKey(page, 'ArrowLeft', 'x', -1);
+    const kR = await probeKey(page, 'ArrowRight', 'x', 1);
     ok('Desktop Keyboard UP', kU.y < k0.y - 8, `dy=${(kU.y - k0.y).toFixed(1)}`);
     ok('Desktop Keyboard DOWN', kD.y > kU.y + 8, `dy=${(kD.y - kU.y).toFixed(1)}`);
     ok('Desktop Keyboard LEFT', kL.x < kD.x - 8, `dx=${(kL.x - kD.x).toFixed(1)}`);
@@ -211,6 +252,17 @@ async function main() {
     await sleep(350);
     snap = await page.evaluate(() => window.__zelda.getSnapshot());
     ok('Enter Hall of Torches (0,0)', snap.roomKey === '0,0', `room=${snap.roomKey}`);
+    // Camera-slide must finish and release movement.
+    for (let i = 0; i < 20; i++) {
+      snap = await page.evaluate(() => window.__zelda.getSnapshot());
+      if (!snap.transitioning) break;
+      await sleep(80);
+    }
+    const afterSlide = await page.evaluate(() => window.__zelda.getSnapshot());
+    const movedAfter = await probeKey(page, 'ArrowDown', 'y', 1);
+    ok('Camera-slide unlocks movement', afterSlide.transitioning === false && afterSlide.slides >= 1 && movedAfter.y > afterSlide.player.y + 8,
+      `transitioning=${afterSlide.transitioning}, slides=${afterSlide.slides}, dy=${(movedAfter.y - afterSlide.player.y).toFixed(1)}`);
+
 
     // Screenshot: Desktop Temple (Hall of Torches)
     await page.screenshot({ path: path.join(PREVIEWS, 'desktop-temple.png') });
@@ -330,14 +382,10 @@ async function main() {
 
     const pCdp = await pCtx.newCDPSession(pPage);
     const p0 = await pPage.evaluate(() => window.__zelda.getSnapshot().player);
-    await moveTouch(pCdp, pPage, 0, -1, 300); // UP
-    const pU = await pPage.evaluate(() => window.__zelda.getSnapshot().player);
-    await moveTouch(pCdp, pPage, 0, 1, 300);  // DOWN
-    const pD = await pPage.evaluate(() => window.__zelda.getSnapshot().player);
-    await moveTouch(pCdp, pPage, -1, 0, 300); // LEFT
-    const pL = await pPage.evaluate(() => window.__zelda.getSnapshot().player);
-    await moveTouch(pCdp, pPage, 1, 0, 300);  // RIGHT
-    const pR = await pPage.evaluate(() => window.__zelda.getSnapshot().player);
+    const pU = await probeTouch(pCdp, pPage, 0, -1, 'y', -1);
+    const pD = await probeTouch(pCdp, pPage, 0, 1, 'y', 1);
+    const pL = await probeTouch(pCdp, pPage, -1, 0, 'x', -1);
+    const pR = await probeTouch(pCdp, pPage, 1, 0, 'x', 1);
 
     ok('Portrait 412x915 Touch UP', pU.y < p0.y - 8, `dy=${(pU.y - p0.y).toFixed(1)}`);
     ok('Portrait 412x915 Touch DOWN', pD.y > pU.y + 8, `dy=${(pD.y - pU.y).toFixed(1)}`);
@@ -375,14 +423,10 @@ async function main() {
 
     const lCdp = await lCtx.newCDPSession(lPage);
     const l0 = await lPage.evaluate(() => window.__zelda.getSnapshot().player);
-    await moveTouch(lCdp, lPage, 0, -1, 300); // UP
-    const lU = await lPage.evaluate(() => window.__zelda.getSnapshot().player);
-    await moveTouch(lCdp, lPage, 0, 1, 300);  // DOWN
-    const lD = await lPage.evaluate(() => window.__zelda.getSnapshot().player);
-    await moveTouch(lCdp, lPage, -1, 0, 300); // LEFT
-    const lL = await lPage.evaluate(() => window.__zelda.getSnapshot().player);
-    await moveTouch(lCdp, lPage, 1, 0, 300);  // RIGHT
-    const lR = await lPage.evaluate(() => window.__zelda.getSnapshot().player);
+    const lU = await probeTouch(lCdp, lPage, 0, -1, 'y', -1);
+    const lD = await probeTouch(lCdp, lPage, 0, 1, 'y', 1);
+    const lL = await probeTouch(lCdp, lPage, -1, 0, 'x', -1);
+    const lR = await probeTouch(lCdp, lPage, 1, 0, 'x', 1);
 
     ok('Landscape 915x412 Touch UP', lU.y < l0.y - 8, `dy=${(lU.y - l0.y).toFixed(1)}`);
     ok('Landscape 915x412 Touch DOWN', lD.y > lU.y + 8, `dy=${(lD.y - lU.y).toFixed(1)}`);

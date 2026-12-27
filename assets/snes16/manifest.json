@@ -1,0 +1,516 @@
+{
+  "pack": "Sanctuaire de Lumière - SNES 16-bit Pixel Art Pack (ALTTP Style)",
+  "version": "1.0.0",
+  "author": "Atelier assets · 2D & 3D (for PassCool_17)",
+  "license": "CC0-1.0",
+  "source": "Original pixel art created for Sanctuaire de Lumière",
+  "pixelArt": true,
+  "tileset": {
+    "file": "tiles.png",
+    "width": 256,
+    "height": 128,
+    "tileWidth": 16,
+    "tileHeight": 16,
+    "columns": 16,
+    "rows": 8,
+    "activeTiles": 100,
+    "dropInCompatibleRange": "0-63 (matches js/rooms.js tile indices)",
+    "tiles": {
+      "0": "grass_a",
+      "1": "grass_b",
+      "2": "grass_wildflowers_gold",
+      "3": "grass_blossoms_coral",
+      "4": "cobble_center",
+      "5": "cobble_bordered",
+      "6": "temple_steps",
+      "7": "courtyard_wall_top_bevel",
+      "8": "courtyard_wall_face_masonry",
+      "9": "archway_pillar_left",
+      "10": "archway_pillar_right",
+      "11": "temple_entrance_dark",
+      "12": "water_sparkle_a",
+      "13": "water_sparkle_b",
+      "14": "fountain_basin_single",
+      "15": "hedge_bush_organic",
+      "16": "temple_floor_a",
+      "17": "temple_floor_b",
+      "18": "royal_carpet_runner",
+      "19": "sunlit_nave_floor",
+      "20": "temple_wall_top_bevel",
+      "21": "temple_wall_face_upper_gold_frieze",
+      "22": "temple_wall_face_lower",
+      "23": "temple_wall_side_fluted",
+      "24": "doorway_open_threshold",
+      "25": "barred_gate_closed",
+      "26": "barred_gate_open",
+      "27": "locked_ornate_gold_door",
+      "28": "courtyard_exit_stairs",
+      "29": "altar_pedestal",
+      "30": "fluted_temple_pillar",
+      "31": "void_indigo",
+      "32": "clay_pot",
+      "33": "broken_pot_shards",
+      "34": "floor_switch_unpressed",
+      "35": "floor_switch_pressed_glow",
+      "36": "pushable_carved_stone_block",
+      "37": "treasure_chest_closed",
+      "38": "treasure_chest_open",
+      "39": "wall_torch_f0",
+      "40": "wall_torch_f1",
+      "41": "wall_torch_f2",
+      "42": "brazier_unlit",
+      "43": "brazier_lit_f0",
+      "44": "brazier_lit_f1",
+      "45": "pickup_heart",
+      "46": "pickup_coin",
+      "47": "pickup_sanctuary_key",
+      "48": "ancient_scroll",
+      "49": "lantern_relic_f0",
+      "50": "lantern_relic_f1",
+      "51": "hud_heart_full",
+      "52": "hud_heart_half",
+      "53": "hud_heart_empty",
+      "54": "hud_sword",
+      "55": "hud_lantern",
+      "56": "hud_key",
+      "57": "tree_32x32_tl",
+      "58": "tree_32x32_tr",
+      "59": "tree_32x32_bl",
+      "60": "tree_32x32_br",
+      "61": "cross_monument_top",
+      "62": "cross_monument_base",
+      "63": "stained_glass_jewel",
+      "64": "cobble_edge_n",
+      "65": "cobble_edge_s",
+      "66": "cobble_edge_e",
+      "67": "cobble_edge_w",
+      "68": "cobble_edge_nw",
+      "69": "cobble_edge_ne",
+      "70": "cobble_edge_sw",
+      "71": "cobble_edge_se",
+      "72": "temple_floor_shadow_n",
+      "73": "temple_floor_shadow_w",
+      "74": "temple_floor_shadow_nw",
+      "75": "temple_floor_shadow_e",
+      "76": "wood_door_closed",
+      "77": "wood_door_open",
+      "78": "wall_torch_f3",
+      "79": "lantern_relic_f2",
+      "80": "courtyard_wall_corner_nw",
+      "81": "courtyard_wall_corner_ne",
+      "82": "courtyard_wall_corner_sw",
+      "83": "courtyard_wall_corner_se",
+      "84": "temple_wall_corner_nw",
+      "85": "temple_wall_corner_ne",
+      "86": "temple_wall_corner_sw",
+      "87": "temple_wall_corner_se",
+      "88": "stained_glass_rose_amber",
+      "89": "stained_glass_emerald_sapphire",
+      "90": "floor_light_ruby",
+      "91": "floor_light_sapphire",
+      "92": "floor_light_amber",
+      "93": "sanctuary_mosaic_inlay",
+      "94": "sanctuary_diamond_medallion",
+      "95": "cobble_mossy_accent",
+      "96": "fountain_2x2_tl",
+      "97": "fountain_2x2_tr",
+      "98": "fountain_2x2_bl",
+      "99": "fountain_2x2_br"
+    },
+    "animations": {
+      "wall_torch": {
+        "frames": [
+          39,
+          40,
+          41,
+          78
+        ],
+        "frameRate": 8,
+        "repeat": -1
+      },
+      "floor_brazier": {
+        "frames": [
+          43,
+          44
+        ],
+        "frameRate": 6,
+        "repeat": -1
+      },
+      "lantern_relic": {
+        "frames": [
+          49,
+          50,
+          79,
+          50
+        ],
+        "frameRate": 5,
+        "repeat": -1
+      },
+      "water_sparkle": {
+        "frames": [
+          12,
+          13
+        ],
+        "frameRate": 3,
+        "repeat": -1
+      }
+    }
+  },
+  "spritesheets": {
+    "hero": {
+      "file": "hero.png",
+      "width": 120,
+      "height": 96,
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "columns": 5,
+      "rows": 4,
+      "rowsOrder": [
+        "DOWN",
+        "UP",
+        "LEFT",
+        "RIGHT"
+      ],
+      "animations": {
+        "idle_down": [
+          0
+        ],
+        "walk_down": [
+          1,
+          0,
+          2,
+          0
+        ],
+        "sword_down": [
+          3
+        ],
+        "hurt_down": [
+          4
+        ],
+        "idle_up": [
+          5
+        ],
+        "walk_up": [
+          6,
+          5,
+          7,
+          5
+        ],
+        "sword_up": [
+          8
+        ],
+        "hurt_up": [
+          9
+        ],
+        "idle_left": [
+          10
+        ],
+        "walk_left": [
+          11,
+          10,
+          12,
+          10
+        ],
+        "sword_left": [
+          13
+        ],
+        "hurt_left": [
+          14
+        ],
+        "idle_right": [
+          15
+        ],
+        "walk_right": [
+          16,
+          15,
+          17,
+          15
+        ],
+        "sword_right": [
+          18
+        ],
+        "hurt_right": [
+          19
+        ]
+      }
+    },
+    "slash": {
+      "file": "slash.png",
+      "width": 96,
+      "height": 24,
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "animations": {
+        "slash_arc": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameRate": 24,
+          "repeat": 0
+        }
+      }
+    },
+    "npc_elder": {
+      "file": "npc_elder.png",
+      "width": 96,
+      "height": 96,
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "columns": 4,
+      "rows": 4,
+      "rowsOrder": [
+        "DOWN",
+        "UP",
+        "LEFT",
+        "RIGHT"
+      ],
+      "animations": {
+        "idle_down": [
+          0,
+          2
+        ],
+        "walk_down": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "idle_up": [
+          4,
+          6
+        ],
+        "walk_up": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "idle_left": [
+          8,
+          10
+        ],
+        "walk_left": [
+          8,
+          9,
+          10,
+          11
+        ],
+        "idle_right": [
+          12,
+          14
+        ],
+        "walk_right": [
+          12,
+          13,
+          14,
+          15
+        ]
+      }
+    },
+    "enemies_compact": {
+      "file": "enemies.png",
+      "width": 144,
+      "height": 72,
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "columns": 6,
+      "rows": 3,
+      "animations": {
+        "beetle_move": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "beetle_attack": [
+          4
+        ],
+        "beetle_hurt": [
+          5
+        ],
+        "wisp_move": [
+          6,
+          7,
+          8,
+          9
+        ],
+        "wisp_attack": [
+          10
+        ],
+        "wisp_hurt": [
+          11
+        ],
+        "bat_move": [
+          12,
+          13,
+          14,
+          15
+        ],
+        "bat_attack": [
+          16
+        ],
+        "bat_hurt": [
+          17
+        ]
+      }
+    },
+    "enemies_4dir": {
+      "files": [
+        "enemy_beetle.png",
+        "enemy_wisp.png",
+        "enemy_bat.png"
+      ],
+      "width": 120,
+      "height": 96,
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "columns": 5,
+      "rows": 4,
+      "rowsOrder": [
+        "DOWN",
+        "UP",
+        "LEFT",
+        "RIGHT"
+      ],
+      "columnsOrder": [
+        "walk_0",
+        "walk_1",
+        "walk_2",
+        "attack",
+        "hurt"
+      ]
+    },
+    "hud": {
+      "file": "hud.png",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "columns": 8,
+      "rows": 2,
+      "frames": {
+        "0": "heart_full",
+        "1": "heart_half",
+        "2": "heart_empty",
+        "3": "key",
+        "4": "coin",
+        "5": "sword",
+        "6": "lantern",
+        "7": "shield_crest",
+        "8": "chest_closed",
+        "9": "chest_open",
+        "10": "relic_f0",
+        "11": "relic_f1",
+        "12": "relic_f2",
+        "13": "torch_lit",
+        "14": "clay_pot",
+        "15": "scroll"
+      }
+    }
+  },
+  "files": [
+    {
+      "file": "tiles.png",
+      "width": 256,
+      "height": 128,
+      "bytes": 12471,
+      "usage": "16x16 tileset (16x8 grid, 100 active tiles 0-99): courtyard grass/flowers/cobble/hedges/trees/fountain, 3/4 bevelled sanctuary walls, fluted pillars, stained glass, ornate locked gold door, carpet, floor shadows, interactive objects & pickups",
+      "source": "Original pixel art created for PassCool (Sanctuaire de Lumière)",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "hero.png",
+      "width": 120,
+      "height": 96,
+      "bytes": 3816,
+      "usage": "24x24 Pilgrim-Knight hero spritesheet (5x4 grid: DOWN/UP/LEFT/RIGHT x Idle, Walk1, Walk2, SwordSwing, Hurt)",
+      "source": "Original pixel art created for PassCool (Sanctuaire de Lumière)",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "slash.png",
+      "width": 96,
+      "height": 24,
+      "bytes": 345,
+      "usage": "24x24 golden-white SNES sword slash crescent arc (4x1 frames)",
+      "source": "Original pixel art created for PassCool (Sanctuaire de Lumière)",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "npc_elder.png",
+      "width": 96,
+      "height": 96,
+      "bytes": 2049,
+      "usage": "24x24 Elder Thomas NPC spritesheet (4x4 grid: DOWN/UP/LEFT/RIGHT x 4 idle/walk frames with sage robe, silver beard & staff)",
+      "source": "Original pixel art created for PassCool (Sanctuaire de Lumière)",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "enemies.png",
+      "width": 144,
+      "height": 72,
+      "bytes": 1964,
+      "usage": "24x24 compact Temple Guardians spritesheet (6x3 grid: Stone Beetle, Shadow Wisp, Temple Bat x 4 move frames + Attack + Hurt)",
+      "source": "Original pixel art created for PassCool (Sanctuaire de Lumière)",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "enemy_beetle.png",
+      "width": 120,
+      "height": 96,
+      "bytes": 1852,
+      "usage": "24x24 Stone Beetle Guardian full 4-dir spritesheet (5x4 grid: DOWN/UP/LEFT/RIGHT x 3 walk + Attack + Hurt)",
+      "source": "Original pixel art created for PassCool (Sanctuaire de Lumière)",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "enemy_wisp.png",
+      "width": 120,
+      "height": 96,
+      "bytes": 1547,
+      "usage": "24x24 Shadow Wisp Guardian full 4-dir spritesheet (5x4 grid: DOWN/UP/LEFT/RIGHT x 3 hover + Attack + Hurt)",
+      "source": "Original pixel art created for PassCool (Sanctuaire de Lumière)",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "enemy_bat.png",
+      "width": 120,
+      "height": 96,
+      "bytes": 1019,
+      "usage": "24x24 Temple Bat Guardian full 4-dir spritesheet (5x4 grid: DOWN/UP/LEFT/RIGHT x 3 flap + Attack + Hurt)",
+      "source": "Original pixel art created for PassCool (Sanctuaire de Lumière)",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "hud.png",
+      "width": 128,
+      "height": 32,
+      "bytes": 2115,
+      "usage": "16x16 HUD & pickup icons (8x2 grid: Full/Half/Empty Hearts, Key, Coin, Sword, Lantern, Shield Crest, Chests, Relic pulse frames, Torch, Pot, Scroll)",
+      "source": "Original pixel art created for PassCool (Sanctuaire de Lumière)",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "light_halo.png",
+      "width": 64,
+      "height": 64,
+      "bytes": 2489,
+      "usage": "64x64 warm amber-gold radial torchlight/lantern additive glow",
+      "source": "Original pixel art created for PassCool (Sanctuaire de Lumière)",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "preview-snes16.png",
+      "width": 1340,
+      "height": 1080,
+      "bytes": 157043,
+      "usage": "Visual QA showcase: 2x Courtyard + Sanctuary Interior mockups rendered from tiles.png & sprites + 3x tileset & 2x sprite contact sheets",
+      "source": "Original pixel art created for PassCool (Sanctuaire de Lumière)",
+      "license": "CC0-1.0"
+    }
+  ],
+  "totalBytes": 186710
+}

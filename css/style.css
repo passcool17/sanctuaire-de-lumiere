@@ -63,12 +63,58 @@ html, body {
   flex-wrap: wrap;
 }
 
-#hud-hearts { display: flex; align-items: center; gap: 3px; }
-.heart { width: 16px; height: 15px; display: inline-block; position: relative; }
-.heart::before { content: '♥'; font-size: 16px; line-height: 1; }
-.heart.full::before { color: #e6454d; text-shadow: 0 1px 0 #5c1218; }
-.heart.half::before { color: #f08a65; text-shadow: 0 1px 0 #5c1218; }
-.heart.empty::before { color: #473329; }
+#top-bar {
+  background:
+    linear-gradient(180deg, #4a3424 0%, #2a1c14 55%, #1c130e 100%);
+  border: 3px solid #c9963a;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 2px #1a100b, inset 0 2px 0 #f0d48a, 0 3px 0 #0d0907, 0 6px 14px rgba(0,0,0,0.5);
+}
+#hud-hearts { display: flex; align-items: center; gap: 2px; }
+.heart {
+  width: 32px; height: 32px;
+  display: inline-block;
+  background-image: url('../assets/snes16/hud.png');
+  background-size: 256px 64px;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+}
+.heart.full { background-position: 0 0; }
+.heart.half { background-position: -32px 0; }
+.heart.empty { background-position: -64px 0; }
+
+.hud-ico {
+  width: 32px; height: 32px;
+  display: inline-block;
+  background-image: url('../assets/snes16/hud.png');
+  background-size: 256px 64px;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+.ico-key { background-position: -96px 0; }
+.ico-coin { background-position: -128px 0; }
+.ico-sword { background-position: -160px 0; }
+.ico-lantern { background-position: -192px 0; }
+.snes-slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 3px;
+  background: #140e0a;
+  border: 2px solid #8a6840;
+  box-shadow: inset 0 0 0 1px #3a2818, inset 0 2px 0 #5a4030;
+}
+#hud-version {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  color: #c9b593;
+  white-space: nowrap;
+}
 
 #hud-room {
   font-family: 'Press Start 2P', monospace;
@@ -86,21 +132,19 @@ html, body {
 }
 
 #hud-key {
-  padding: 3px 6px;
-  border-radius: 6px;
-  background: rgba(20, 15, 12, 0.7);
-  border: 1px solid #523b26;
   color: #6b5844;
   transition: all 0.2s;
 }
+#hud-key .ico-key { opacity: 0.35; filter: grayscale(1); }
 #hud-key.owned {
   border-color: var(--accent-gold);
-  background: rgba(217, 165, 54, 0.22);
+  background: #2a1c0c;
   color: var(--accent-gold);
-  box-shadow: 0 0 8px rgba(245, 203, 92, 0.35);
+  box-shadow: inset 0 0 0 1px #3a2818, 0 0 8px rgba(245, 203, 92, 0.35);
 }
+#hud-key.owned .ico-key { opacity: 1; filter: none; }
 
-#hud-coins-wrap { color: #f7d559; white-space: nowrap; }
+#hud-coins-wrap { color: #f7d559; white-space: nowrap; display: inline-flex; align-items: center; gap: 2px; font-family: 'Press Start 2P', monospace; }
 
 #top-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
 .top-btn {
@@ -359,7 +403,17 @@ html, body {
 }
 
 @media (max-width: 600px) and (orientation: portrait) {
-  #top-bar { padding: 6px 8px; gap: 6px; flex-wrap: wrap; }
+  #top-bar { padding: 5px 6px; gap: 4px; flex-wrap: wrap; }
+  .heart, .hud-ico { width: 24px; height: 24px; background-size: 192px 48px; }
+  .heart.half, .ico-coin { background-position-x: -24px; }
+  .heart.half { background-position: -24px 0; }
+  .heart.empty { background-position: -48px 0; }
+  .ico-key { background-position: -72px 0; }
+  .ico-coin { background-position: -96px 0; }
+  .ico-sword { background-position: -120px 0; }
+  .ico-lantern { background-position: -144px 0; }
+  .snes-slot { min-width: 28px; height: 28px; }
+  #hud-version { display: none; }
   #hud-left { gap: 6px; }
   #hud-room { font-size: 8.5px; }
   .top-btn { padding: 4px 6px; font-size: 10px; }

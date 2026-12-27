@@ -4,7 +4,7 @@
 
 A warm 16-bit pixel-art Zelda-like intro adventure built with **Phaser 3**, inspired by *A Link to the Past* and a dignified Christian sanctuary theme. Gameplay comes first.
 
-> **Status:** `v0.1.0` intro-level prototype, published on GitHub Pages. Not a finished game.
+> **Status:** `v0.2.0` SNES 16-bit visual upgrade of the intro level. Not a finished game.
 
 ## Features
 - **Warm 16-bit pixel art:** native `320×224` (`20×14` tiles of `16×16`), `pixelArt: true`, `antialias: false`, `roundPixels: true`, CSS `image-rendering: pixelated`, flickering additive torchlight and a hero lantern glow.
@@ -16,6 +16,7 @@ A warm 16-bit pixel-art Zelda-like intro adventure built with **Phaser 3**, insp
   5. **The Sealed Nave** (*Nef Scellée*) — opened with the Sanctuary Key; clear the guardians and claim the **Lantern Relic**.
 - **Bilingual (FR / EN):** strings live in `strings/en.json` and `strings/fr.json`. Default language is French, with a one-tap toggle.
 - **Controls:** keyboard (arrows/WASD, Space/J/Z sword, E/K/X interact, M mute), gamepad, and a mobile layout for 412×915 portrait and 915×412 landscape using the shared touch-controls module.
+- **SNES camera-slide room transitions** (~300 ms) that lock input only during the slide and release it afterwards.
 - **Procedural 16-bit Web Audio:** chiptune sound effects and a gentle loop, unlocked on the first gesture, with a mute button.
 
 ## Social preview
@@ -37,4 +38,5 @@ node /workspace/jeu-zelda-chretien/tests/verify.cjs https://passcool17.github.io
 - Started from a local clone of [devshareacademy/phaser-zelda-like-tutorial](https://github.com/devshareacademy/phaser-zelda-like-tutorial) (MIT License, Copyright (c) 2025 Dev Share Academy). The published repository is a new project, not a fork.
 - Font: *Press Start 2P* (SIL Open Font License 1.1, `public/assets/fonts/Press_Start_2P/OFL.txt`).
 - Engine: Phaser 3.90 (MIT, `vendor/PHASER-LICENSE.md`).
-- 16-bit spritesheets (`assets/sprites/*.png`) generated for this game by `tools/gen_sprites.py` and `tools/refine_sprites.py`.
+- SNES 16-bit tileset, hero, enemies, HUD icons and light halo in `assets/snes16/`, by Atelier assets · 2D & 3D, license CC0-1.0.
+- Earlier spritesheets (`assets/sprites/*.png`) generated for this game by `tools/gen_sprites.py` and `tools/refine_sprites.py`.

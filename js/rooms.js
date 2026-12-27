@@ -33,13 +33,26 @@ function makeTempleGrid({ north = 'wall', south = 'wall', east = 'wall', west = 
         if (south === 'open') t = 24;
         else if (south === 'stairs') t = 28;
       }
-      if ((r === 7 || r === 8) && c === ROOM_COLS - 1 && east === 'open') t = 24;
-      if ((r === 7 || r === 8) && c === 0 && west === 'open') t = 24;
+      if ((r === 7 || r === 8) && c === ROOM_COLS - 1 && east === 'open') t = 77;
+      if ((r === 7 || r === 8) && c === 0 && west === 'open') t = 77;
 
       row.push(t);
     }
     g.push(row);
   }
+  // Wall drop shadows on the floor (72 north, 73 west, 74 north-west corner, 75 east)
+  const floorish = new Set([16, 17, 19, 90, 91, 92]);
+  for (let c = 1; c < ROOM_COLS - 1; c++) {
+    if (floorish.has(g[2][c])) g[2][c] = 72;
+  }
+  for (let r = 3; r < ROOM_ROWS - 1; r++) {
+    if (floorish.has(g[r][1])) g[r][1] = 73;
+    if (floorish.has(g[r][ROOM_COLS - 2])) g[r][ROOM_COLS - 2] = 75;
+  }
+  if (g[2][1] === 72 || g[2][1] === 73) g[2][1] = 74;
+  // Stone wall corners
+  g[0][0] = 84; g[0][ROOM_COLS - 1] = 85;
+  g[ROOM_ROWS - 1][0] = 86; g[ROOM_ROWS - 1][ROOM_COLS - 1] = 87;
   return g;
 }
 
@@ -60,8 +73,11 @@ function makeCourtyardGrid() {
       // Central sandstone path
       if (r >= 2 && r <= 11 && (c === 9 || c === 10)) t = 4;
       if (r === 8 && c >= 5 && c <= 14) t = 4;
-      // Fountain on left (cols 3-4, rows 5-6)
-      if ((c === 3 || c === 4) && (r === 5 || r === 6)) t = 14;
+      // 2x2 SNES fountain on left (cols 3-4, rows 5-6)
+      if (c === 3 && r === 5) t = 96;
+      if (c === 4 && r === 5) t = 97;
+      if (c === 3 && r === 6) t = 98;
+      if (c === 4 && r === 6) t = 99;
       // Perimeter hedges
       if (r === ROOM_ROWS - 1 || c === 0 || c === ROOM_COLS - 1) t = 15;
       if ((r === 0 || r === 1) && (c === 0 || c === ROOM_COLS - 1)) t = 7;
@@ -70,11 +86,32 @@ function makeCourtyardGrid() {
     }
     g.push(row);
   }
+  // Grass/cobble transition edges (tiles 64-71) around the sandstone paths.
+  const isPath = (v) => v === 4 || v === 5;
+  const grass = new Set([0, 1, 2, 3]);
+  const src = g.map(row => [...row]);
+  for (let r = 1; r < ROOM_ROWS - 1; r++) {
+    for (let c = 1; c < ROOM_COLS - 1; c++) {
+      if (!grass.has(src[r][c])) continue;
+      const n = isPath(src[r - 1][c]);
+      const so = isPath(src[r + 1][c]);
+      const e = isPath(src[r][c + 1]);
+      const w = isPath(src[r][c - 1]);
+      if (n && w) g[r][c] = 71;       // path to south-east -> corner se
+      else if (n && e) g[r][c] = 70;  // corner sw
+      else if (so && w) g[r][c] = 69; // corner ne
+      else if (so && e) g[r][c] = 68; // corner nw
+      else if (n) g[r][c] = 65;       // cobble edge south side
+      else if (so) g[r][c] = 64;      // cobble edge north side
+      else if (w) g[r][c] = 66;       // cobble edge east side
+      else if (e) g[r][c] = 67;       // cobble edge west side
+    }
+  }
   return g;
 }
 
 // Solid tiles set
-export const SOLID_TILES = new Set([7, 8, 9, 10, 14, 15, 20, 21, 22, 23, 25, 27, 29, 30, 31, 63]);
+export const SOLID_TILES = new Set([7, 8, 9, 10, 14, 15, 20, 21, 22, 23, 25, 27, 29, 30, 31, 63, 76, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 96, 97, 98, 99]);
 
 export function buildRooms() {
   // 1. Courtyard (0, 1)
@@ -111,8 +148,8 @@ export function buildRooms() {
   hallGrid[9][5] = 30;
   hallGrid[9][14] = 30;
   // Stained glass decor on north wall
-  hallGrid[1][4] = 63;
-  hallGrid[1][15] = 63;
+  hallGrid[1][4] = 88;
+  hallGrid[1][15] = 89;
 
   const hall = {
     key: '0,0',
@@ -176,8 +213,8 @@ export function buildRooms() {
 
   // 4. Vault of the Key (1, -1)
   const vaultGrid = makeTempleGrid({ north: 'wall', south: 'open', east: 'wall', west: 'wall', carpet: true });
-  vaultGrid[1][6] = 63;
-  vaultGrid[1][13] = 63;
+  vaultGrid[1][6] = 89;
+  vaultGrid[1][13] = 88;
   vaultGrid[6][4] = 30;
   vaultGrid[6][15] = 30;
 
@@ -205,10 +242,13 @@ export function buildRooms() {
 
   // 5. The Sealed Nave & Relic Chamber (0, -1)
   const naveGrid = makeTempleGrid({ north: 'wall', south: 'open', east: 'wall', west: 'wall', carpet: true, sunlit: true });
-  naveGrid[1][5] = 63;
+  naveGrid[1][5] = 88;
   naveGrid[1][9] = 63;
   naveGrid[1][10] = 63;
-  naveGrid[1][14] = 63;
+  naveGrid[1][14] = 89;
+  // Mosaic medallions flanking the altar carpet
+  naveGrid[6][7] = 94;
+  naveGrid[6][12] = 94;
   naveGrid[4][9] = 29; // Altar pedestal
   naveGrid[4][10] = 29;
 

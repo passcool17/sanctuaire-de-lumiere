@@ -2,7 +2,11 @@ import { createMoveInput, screenRelative2D } from '../vendor/touch-controls/touc
 import { RetroAudio } from './audio.js';
 import { buildRooms, SOLID_TILES, TILE_SIZE, ROOM_COLS, ROOM_ROWS, ROOM_W, ROOM_H } from './rooms.js';
 
-const VERSION = '0.1.0';
+const VERSION = '0.2.0';
+const SNES = 'assets/snes16';
+const HERO_COLS = 5; // Idle, Walk1, Walk2, SwordSwing, Hurt
+const DIR_ROW = { DOWN: 0, UP: 1, LEFT: 2, RIGHT: 3 };
+const SLIDE_MS = 300;
 const HERO_SPEED = 84;
 const MAX_HP = 10; // 5 hearts (2 HP per heart)
 
@@ -92,12 +96,14 @@ class AdventureScene extends Phaser.Scene {
   }
 
   preload() {
-    this.load.spritesheet('tiles', 'assets/sprites/tiles.png', { frameWidth: 16, frameHeight: 16 });
-    this.load.spritesheet('hero', 'assets/sprites/hero.png', { frameWidth: 24, frameHeight: 24 });
-    this.load.spritesheet('slash', 'assets/sprites/slash.png', { frameWidth: 24, frameHeight: 24 });
-    this.load.spritesheet('elder', 'assets/sprites/npc_elder.png', { frameWidth: 24, frameHeight: 24 });
-    this.load.spritesheet('enemies', 'assets/sprites/enemies.png', { frameWidth: 24, frameHeight: 24 });
-    this.load.image('halo', 'assets/sprites/light_halo.png');
+    this.load.spritesheet('tiles', SNES + '/tiles.png', { frameWidth: 16, frameHeight: 16 });
+    this.load.spritesheet('hero', SNES + '/hero.png', { frameWidth: 24, frameHeight: 24 });
+    this.load.spritesheet('slash', SNES + '/slash.png', { frameWidth: 24, frameHeight: 24 });
+    this.load.spritesheet('elder', SNES + '/npc_elder.png', { frameWidth: 24, frameHeight: 24 });
+    this.load.spritesheet('beetle', SNES + '/enemy_beetle.png', { frameWidth: 24, frameHeight: 24 });
+    this.load.spritesheet('wisp', SNES + '/enemy_wisp.png', { frameWidth: 24, frameHeight: 24 });
+    this.load.spritesheet('bat', SNES + '/enemy_bat.png', { frameWidth: 24, frameHeight: 24 });
+    this.load.image('halo', SNES + '/light_halo.png');
   }
 
   create() {
@@ -112,6 +118,9 @@ class AdventureScene extends Phaser.Scene {
       version: VERSION,
       getSnapshot: () => ({
         state: this.gameState,
+        version: VERSION,
+        transitioning: !!this.transitionLock,
+        slides: this.slideDoneCount || 0,
         lang: currentLang,
         muted: audio.muted,
         audioUnlocked: audio.unlocked,
@@ -144,39 +153,46 @@ class AdventureScene extends Phaser.Scene {
   createAnims() {
     const dirs = ['DOWN', 'UP', 'LEFT', 'RIGHT'];
     dirs.forEach((d, r) => {
+      const b = r * HERO_COLS;
       if (!this.anims.exists('hero-walk-' + d)) {
         this.anims.create({
           key: 'hero-walk-' + d,
-          frames: [{ key: 'hero', frame: r * 4 + 1 }, { key: 'hero', frame: r * 4 + 2 }],
-          frameRate: 8,
+          frames: [b + 1, b + 0, b + 2, b + 0].map(f => ({ key: 'hero', frame: f })),
+          frameRate: 9,
           repeat: -1,
         });
       }
     });
+    for (const type of ['beetle', 'wisp', 'bat']) {
+      dirs.forEach((d, r) => {
+        const b = r * 5;
+        const key = type + '-walk-' + d;
+        if (!this.anims.exists(key)) {
+          this.anims.create({
+            key,
+            frames: [b, b + 1, b + 2, b + 1].map(f => ({ key: type, frame: f })),
+            frameRate: type === 'bat' ? 10 : 6,
+            repeat: -1,
+          });
+        }
+      });
+    }
     if (!this.anims.exists('slash-arc')) {
       this.anims.create({ key: 'slash-arc', frames: this.anims.generateFrameNumbers('slash', { start: 0, end: 3 }), frameRate: 24, repeat: 0 });
     }
     if (!this.anims.exists('torch-burn')) {
-      this.anims.create({ key: 'torch-burn', frames: [{ key: 'tiles', frame: 39 }, { key: 'tiles', frame: 40 }, { key: 'tiles', frame: 41 }], frameRate: 7, repeat: -1 });
+      this.anims.create({ key: 'torch-burn', frames: [39, 40, 41, 78].map(f => ({ key: 'tiles', frame: f })), frameRate: 8, repeat: -1 });
     }
     if (!this.anims.exists('brazier-burn')) {
       this.anims.create({ key: 'brazier-burn', frames: [{ key: 'tiles', frame: 43 }, { key: 'tiles', frame: 44 }], frameRate: 6, repeat: -1 });
     }
     if (!this.anims.exists('relic-pulse')) {
-      this.anims.create({ key: 'relic-pulse', frames: [{ key: 'tiles', frame: 49 }, { key: 'tiles', frame: 50 }], frameRate: 4, repeat: -1 });
+      this.anims.create({ key: 'relic-pulse', frames: [49, 50, 79, 50].map(f => ({ key: 'tiles', frame: f })), frameRate: 5, repeat: -1 });
     }
     if (!this.anims.exists('elder-idle')) {
-      this.anims.create({ key: 'elder-idle', frames: [{ key: 'elder', frame: 0 }, { key: 'elder', frame: 1 }], frameRate: 2, repeat: -1 });
+      this.anims.create({ key: 'elder-idle', frames: [{ key: 'elder', frame: 0 }, { key: 'elder', frame: 2 }], frameRate: 2, repeat: -1 });
     }
-    if (!this.anims.exists('beetle-move')) {
-      this.anims.create({ key: 'beetle-move', frames: this.anims.generateFrameNumbers('enemies', { start: 0, end: 3 }), frameRate: 7, repeat: -1 });
-    }
-    if (!this.anims.exists('wisp-move')) {
-      this.anims.create({ key: 'wisp-move', frames: this.anims.generateFrameNumbers('enemies', { start: 4, end: 7 }), frameRate: 7, repeat: -1 });
-    }
-    if (!this.anims.exists('bat-move')) {
-      this.anims.create({ key: 'bat-move', frames: this.anims.generateFrameNumbers('enemies', { start: 8, end: 11 }), frameRate: 10, repeat: -1 });
-    }
+
   }
 
   initGameState() {
@@ -452,11 +468,11 @@ class AdventureScene extends Phaser.Scene {
         if (this.defeatedEnemies.has(en.id)) continue;
         const ex = en.col * TILE_SIZE + 8;
         const ey = en.row * TILE_SIZE + 8;
-        const startFrame = en.type === 'beetle' ? 0 : (en.type === 'wisp' ? 4 : 8);
-        const spr = this.physics.add.sprite(ex, ey, 'enemies', startFrame).setDepth(9);
+        const spr = this.physics.add.sprite(ex, ey, en.type, 0).setDepth(9);
         spr.body.setSize(12, 12);
         spr.body.setOffset(6, 7);
-        spr.play(en.type + '-move');
+        spr.setData('dir', 'DOWN');
+        spr.play(en.type + '-walk-DOWN');
         spr.setData('id', en.id);
         spr.setData('type', en.type);
         spr.setData('hp', en.type === 'bat' ? 1 : 2);
@@ -477,6 +493,11 @@ class AdventureScene extends Phaser.Scene {
 
     if (!this.hero) {
       this.hero = this.physics.add.sprite(spawnX, spawnY, 'hero', 0).setDepth(10);
+      this.heroOutline = [];
+      for (const [ox, oy] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) {
+        const o = this.add.sprite(spawnX + ox, spawnY + oy, 'hero', 0).setDepth(9.5).setTintFill(0x140c08).setAlpha(0.85);
+        this.heroOutline.push({ spr: o, ox, oy });
+      }
       this.hero.body.setSize(10, 10);
       this.hero.body.setOffset(7, 11);
       this.heroHalo = this.add.image(spawnX, spawnY, 'halo').setDepth(24).setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.32).setScale(1.0);
@@ -484,7 +505,8 @@ class AdventureScene extends Phaser.Scene {
       this.hero.setPosition(spawnX, spawnY);
       this.hero.setVelocity(0, 0);
     }
-    this.heroHalo.setAlpha(room.theme === 'temple' ? 0.36 : 0.14);
+    this.heroHalo.setAlpha(room.theme === 'temple' ? 0.42 : 0.12);
+    this.heroHalo.setScale(room.theme === 'temple' ? 1.15 : 0.9);
 
     this.heroColliders.push(this.physics.add.collider(this.hero, this.wallGroup));
     if (this.pushBlock) {
@@ -512,9 +534,65 @@ class AdventureScene extends Phaser.Scene {
       if (el.dataset.room === roomKey) el.classList.add('visited');
     });
 
-    if (!instant) {
-      this.cameras.main.fadeIn(140, 20, 15, 12);
+
+  }
+
+  syncHeroOutline() {
+    if (!this.heroOutline || !this.hero) return;
+    for (const o of this.heroOutline) {
+      o.spr.setPosition(this.hero.x + o.ox, this.hero.y + o.oy);
+      o.spr.setFrame(this.hero.frame.name);
+      o.spr.setAlpha(0.85 * this.hero.alpha);
+      o.spr.setVisible(this.hero.visible);
     }
+  }
+
+  captureView() {
+    const rt = this.add.renderTexture(0, 0, ROOM_W, ROOM_H).setOrigin(0, 0).setDepth(60);
+    const list = this.children.list
+      .filter(o => o !== rt && o.visible && o.type !== 'RenderTexture' && o.depth < 60)
+      .sort((a, b) => a.depth - b.depth);
+    rt.draw(list);
+    return rt;
+  }
+
+  slideToRoom(exit, dir) {
+    this.transitionLock = true;
+    this.hero.setVelocity(0, 0);
+    let oldRT = null;
+    try { oldRT = this.captureView(); } catch (_) { oldRT = null; }
+    this.loadRoom(exit.to, exit.spawnX, exit.spawnY, true);
+    if (!oldRT) {
+      this.transitionLock = false;
+      return;
+    }
+    let newRT = null;
+    try { newRT = this.captureView(); } catch (_) { newRT = null; }
+    if (!newRT) {
+      oldRT.destroy();
+      this.transitionLock = false;
+      return;
+    }
+    const off = {
+      north: { x: 0, y: -ROOM_H },
+      south: { x: 0, y: ROOM_H },
+      east: { x: ROOM_W, y: 0 },
+      west: { x: -ROOM_W, y: 0 },
+    }[dir];
+    newRT.setPosition(off.x, off.y);
+    this.slideCount = (this.slideCount || 0) + 1;
+    let done = false;
+    const finish = () => {
+      if (done) return;
+      done = true;
+      oldRT.destroy();
+      newRT.destroy();
+      this.transitionLock = false;
+      this.slideDoneCount = (this.slideDoneCount || 0) + 1;
+    };
+    this.tweens.add({ targets: oldRT, x: -off.x, y: -off.y, duration: SLIDE_MS, ease: 'Sine.easeInOut' });
+    this.tweens.add({ targets: newRT, x: 0, y: 0, duration: SLIDE_MS, ease: 'Sine.easeInOut', onComplete: finish });
+    this.time.delayedCall(SLIDE_MS + 400, finish);
   }
 
   renderHud() {
@@ -567,7 +645,7 @@ class AdventureScene extends Phaser.Scene {
 
     const dirIdx = { DOWN: 0, UP: 1, LEFT: 2, RIGHT: 3 }[this.facing];
     this.hero.anims.stop();
-    this.hero.setFrame(dirIdx * 4 + 3);
+    this.hero.setFrame(dirIdx * HERO_COLS + 3);
 
     const offsets = {
       DOWN:  { dx: 0, dy: 14, rot: Math.PI / 2 },
@@ -620,7 +698,9 @@ class AdventureScene extends Phaser.Scene {
     const len = Math.hypot(dx, dy) || 1;
     en.setVelocity((dx / len) * 140, (dy / len) * 140);
     en.setTintFill(0xffffff);
-    this.time.delayedCall(90, () => { if (en.active) en.clearTint(); });
+    en.anims.stop();
+    en.setFrame(DIR_ROW[en.getData('dir') || 'DOWN'] * 5 + 4);
+    this.time.delayedCall(120, () => { if (en.active) en.clearTint(); });
     this.cameras.main.shake(55, 0.006);
     this.spawnBurst(en.x, en.y, 0xfff099, 6);
 
@@ -677,6 +757,9 @@ class AdventureScene extends Phaser.Scene {
     this.renderHud();
     this.cameras.main.shake(90, 0.012);
     this.hero.setTint(0xff7777);
+    this.hero.anims.stop();
+    this.hero.setFrame(DIR_ROW[this.facing] * HERO_COLS + 4);
+    this.hurtUntil = this.time.now + 260;
     this.time.delayedCall(180, () => this.hero.clearTint());
 
     const dx = this.hero.x - en.x;
@@ -837,9 +920,8 @@ class AdventureScene extends Phaser.Scene {
     }
 
     if (exit) {
-      this.transitionLock = true;
-      this.loadRoom(exit.to, exit.spawnX, exit.spawnY, false);
-      this.time.delayedCall(220, () => { this.transitionLock = false; });
+      const dir = exit === room.exits.north ? 'north' : exit === room.exits.south ? 'south' : exit === room.exits.east ? 'east' : 'west';
+      this.slideToRoom(exit, dir);
     }
   }
 
@@ -873,7 +955,9 @@ class AdventureScene extends Phaser.Scene {
       this.heroHalo.setPosition(this.hero.x, this.hero.y + 2);
     }
 
-    if (this.gameState !== 'playing') {
+    this.syncHeroOutline();
+
+    if (this.gameState !== 'playing' || this.transitionLock) {
       if (this.hero) this.hero.setVelocity(0, 0);
       return;
     }
@@ -884,7 +968,7 @@ class AdventureScene extends Phaser.Scene {
       this.hero.setAlpha(1);
     }
 
-    if (time >= this.attackUntil && moveInput) {
+    if (time >= this.attackUntil && time >= (this.hurtUntil || 0) && moveInput) {
       const raw = moveInput.read();
       const vec = screenRelative2D(raw.x, raw.y);
       const mag = Math.hypot(vec.x, vec.y);
@@ -899,8 +983,8 @@ class AdventureScene extends Phaser.Scene {
       } else {
         this.hero.setVelocity(0, 0);
         this.hero.anims.stop();
-        const dirIdx = { DOWN: 0, UP: 1, LEFT: 2, RIGHT: 3 }[this.facing];
-        this.hero.setFrame(dirIdx * 4);
+        const dirIdx = DIR_ROW[this.facing];
+        this.hero.setFrame(dirIdx * HERO_COLS);
       }
     }
 
@@ -960,6 +1044,16 @@ class AdventureScene extends Phaser.Scene {
         en.setData('aiTimer', timer);
         en.setVelocity(en.getData('vx'), en.getData('vy'));
       }
+    }
+
+    for (const en of this.enemies) {
+      if (!en.active || !en.body) continue;
+      const vx = en.body.velocity.x, vy = en.body.velocity.y;
+      if (Math.abs(vx) < 2 && Math.abs(vy) < 2) continue;
+      const d = Math.abs(vx) > Math.abs(vy) ? (vx < 0 ? 'LEFT' : 'RIGHT') : (vy < 0 ? 'UP' : 'DOWN');
+      if (en.getData('dir') !== d) en.setData('dir', d);
+      const key = en.getData('type') + '-walk-' + d;
+      if (time >= en.getData('hurtUntil') && en.anims.currentAnim?.key !== key) en.play(key, true);
     }
 
     this.updateContextPrompt();
