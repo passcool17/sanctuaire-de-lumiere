@@ -1,35 +1,40 @@
 # Sanctuary of Light (Sanctuaire de Lumière)
 
-A warm 16-bit pixel-art Zelda-like intro adventure built with **Phaser 3**, inspired by *A Link to the Past* and Christian sanctuary themes — dignified, joyful classic action-adventure gameplay first.
+**Play:** https://passcool17.github.io/sanctuaire-de-lumiere/
 
-> **Status:** Local playable Intro Level prototype (`v0.1.0`) — not published to GitHub yet.
+A warm 16-bit pixel-art Zelda-like intro adventure built with **Phaser 3**, inspired by *A Link to the Past* and a dignified Christian sanctuary theme. Gameplay comes first.
+
+> **Status:** `v0.1.0` intro-level prototype, published on GitHub Pages. Not a finished game.
 
 ## Features
-- **Warm 16-bit Pixel Art:** Native `320×224` resolution (`20×14` tiles of `16×16`), `pixelArt: true`, `antialias: false`, `roundPixels: true`, CSS `image-rendering: pixelated`, flickering additive torchlight & hero lantern glow.
-- **5 Connected Intro Rooms:**
-  1. **Sanctuary Courtyard** (*Parvis du Sanctuaire*) — sunlit courtyard, fountain, Elder Thomas NPC, breakable clay pots, temple steps.
-  2. **Hall of Torches** (*Vestibule des Torches*) — sandstone catacomb, wall torches, stone beetles, locked ornate North door.
-  3. **Chamber of the Switch** (*Salle de la Dalle*) — shadow wisps, pushable stone block & floor pressure switch that lights braziers and unseals the iron gate.
-  4. **Vault of the Key** (*Caveau de la Clé*) — temple bats & beetle guarding the Treasure Chest containing the **Sanctuary Key & Ancient Scroll**.
-  5. **The Sealed Nave** (*Nef Scellée*) — unlocked with the Sanctuary Key, clear the 3 temple guardians to unseal and claim the **Lantern Relic**.
-- **Bilingual (FR / EN):** Built English-first (`strings/en.json`) and translated to Québec-friendly French (`strings/fr.json`), defaulting to French with an instant 1-tap toggle.
-- **Desktop & Mobile Touch Controls:** Keyboard (Arrows/WASD, Space/J/Z Sword, E/K/X Interact, M Mute), Gamepad, and responsive mobile handheld layout (412×915 portrait & 915×412 landscape) powered by the shared `touch-controls` module.
-- **Procedural 16-bit Web Audio:** Chiptune SFX (slash, pot shatter, enemy hit/defeat, switch chime, chest fanfare, door unlock, victory fanfare) and gentle background loop, unlocked on first gesture with mute toggle.
+- **Warm 16-bit pixel art:** native `320×224` (`20×14` tiles of `16×16`), `pixelArt: true`, `antialias: false`, `roundPixels: true`, CSS `image-rendering: pixelated`, flickering additive torchlight and a hero lantern glow.
+- **5 connected intro rooms:**
+  1. **Sanctuary Courtyard** (*Parvis du Sanctuaire*) — fountain, Elder Thomas, breakable clay pots, temple stairs.
+  2. **Hall of Torches** (*Vestibule des Torches*) — sandstone hall, wall torches, stone beetles, locked ornate north door.
+  3. **Chamber of the Switch** (*Salle de la Dalle*) — shadow wisps, pushable stone block and floor switch that lights the braziers and opens the iron gate.
+  4. **Vault of the Key** (*Caveau de la Clé*) — temple bats and a beetle guard the chest with the **Sanctuary Key & Ancient Scroll**.
+  5. **The Sealed Nave** (*Nef Scellée*) — opened with the Sanctuary Key; clear the guardians and claim the **Lantern Relic**.
+- **Bilingual (FR / EN):** strings live in `strings/en.json` and `strings/fr.json`. Default language is French, with a one-tap toggle.
+- **Controls:** keyboard (arrows/WASD, Space/J/Z sword, E/K/X interact, M mute), gamepad, and a mobile layout for 412×915 portrait and 915×412 landscape using the shared touch-controls module.
+- **Procedural 16-bit Web Audio:** chiptune sound effects and a gentle loop, unlocked on the first gesture, with a mute button.
 
-## Running Locally
+## Social preview
+Open Graph and Twitter Card (`summary_large_image`) use `og-preview.png` (1200×630).
+
+## Run locally
 ```bash
 python3 -m http.server 8765 --directory /workspace/jeu-zelda-chretien
 ```
-Then open `http://127.0.0.1:8765/` in Chrome.
 
-## Running Automated Verification
+## Verification
 ```bash
 node /workspace/jeu-zelda-chretien/tests/verify.cjs
+node /workspace/jeu-zelda-chretien/tests/verify.cjs https://passcool17.github.io/sanctuaire-de-lumiere/
 ```
 
-## License & Attribution
+## License & attribution
 - MIT License (see `LICENSE`).
-- Inspired by and cloned locally from [devshareacademy/phaser-zelda-like-tutorial](https://github.com/devshareacademy/phaser-zelda-like-tutorial) (MIT License, Copyright (c) 2025 Dev Share Academy).
+- Started from a local clone of [devshareacademy/phaser-zelda-like-tutorial](https://github.com/devshareacademy/phaser-zelda-like-tutorial) (MIT License, Copyright (c) 2025 Dev Share Academy). The published repository is a new project, not a fork.
 - Font: *Press Start 2P* (SIL Open Font License 1.1, `public/assets/fonts/Press_Start_2P/OFL.txt`).
-- Engine: Phaser 3.90 (MIT License, `vendor/PHASER-LICENSE.md`).
-- Custom 16-bit pixel-art spritesheets (`assets/sprites/*.png`) generated procedurally via `tools/gen_sprites.py` & `tools/refine_sprites.py`.
+- Engine: Phaser 3.90 (MIT, `vendor/PHASER-LICENSE.md`).
+- 16-bit spritesheets (`assets/sprites/*.png`) generated for this game by `tools/gen_sprites.py` and `tools/refine_sprites.py`.

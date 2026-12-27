@@ -1,35 +1,39 @@
 # Sanctuaire de Lumière · GAME.md
 
+## Lien
+https://passcool17.github.io/sanctuaire-de-lumiere/
+
 ## Concept
-Jeu d'action-aventure 2D en pixel-art 16-bit chaleureux (inspiration *A Link to the Past* + sanctuaire chrétien digne, ludique et sans lourdeur). Tu incarnes un chevalier-pèlerin armé de l'**Épée de Vérité** et d'une **Lanterne**, parti récupérer la **Relique de Lumière** dans un temple ancien composé de 5 salles reliées.
+Jeu d'action-aventure 2D en pixel-art 16-bit chaleureux (inspiration *A Link to the Past* + sanctuaire chrétien digne, ludique et sans lourdeur). Tu incarnes un chevalier-pèlerin armé de l'**Épée de Vérité** et d'une **Lanterne**, parti récupérer la **Relique de Lumière** dans un temple de 5 salles reliées.
 
 ## Contrôles
-- **Clavier (ordinateur) :** Flèches ou WASD / ZQSD pour bouger · `Espace` / `J` / `Z` pour l'Épée · `E` / `K` / `X` pour Agir (parler, ouvrir un coffre, déverrouiller) · `M` pour couper/remettre le son.
-- **Tactile (Samsung Galaxy S20 FE — portrait 412×915 et paysage 915×412) :** Pad virtuel partagé à gauche (haut = avancer vers le haut à l'écran) + boutons **ÉPÉE** et **AGIR** à droite. Mini-carte des 5 salles en mode portrait.
-- **Manette :** Stick gauche pris en charge via `touch-controls`.
+- **Clavier :** Flèches ou WASD / ZQSD pour bouger · `Espace` / `J` / `Z` pour l'Épée · `E` / `K` / `X` pour Agir · `M` pour le son.
+- **Tactile (Samsung Galaxy S20 FE — portrait 412×915 et paysage 915×412) :** pad virtuel partagé (haut = vers le haut de l'écran) + boutons **ÉPÉE** et **AGIR**. Mini-carte des 5 salles en portrait.
+- **Manette :** stick gauche via le module `touch-controls`.
 
-## État actuel (`v0.1.0` — prototype local)
-- **Local uniquement :** `/workspace/jeu-zelda-chretien` (non publié sur GitHub, en attente du feu vert de Pascal).
+## État actuel (`v0.1.0` — prototype d'intro publié)
+- Publié sur GitHub Pages : dépôt `passcool17/sanctuaire-de-lumiere` (nouveau dépôt, pas un fork).
 - **Ce qui marche :**
-  - 5 salles jouables de bout en bout (Parvis -> Vestibule des Torches -> Salle de la Dalle -> Caveau de la Clé -> Nef Scellée -> Relique -> écran de victoire avec stats + Rejouer).
-  - Pixel-art 16-bit net (`320×224`, `image-rendering: pixelated`), halos de torches vacillants, combat à l'épée (arc doré, recul, tremblement), pots destructibles avec cœurs/pièces, dalle de pression + bloc poussable, coffre avec fanfare, porte verrouillée.
-  - Bilingue FR / EN instantané (FR par défaut), audio chiptune Web Audio débloqué au premier geste + bouton muet.
-  - Vérification automatisée Playwright : **27/27 tests réussis** (0 erreur console, 0 erreur réseau, 4 directions × clavier + tactile portrait 412×915 + tactile paysage 915×412, parcours complet jusqu'à la victoire).
+  - 5 salles jouables de bout en bout, jusqu'à l'écran de victoire (temps, pots, ennemis, cœurs) et Rejouer.
+  - Pixel-art 16-bit net, torches vacillantes, pots, dalle + bloc, coffre, porte verrouillée.
+  - FR / EN (FR par défaut), audio Web Audio débloqué au premier geste, bouton muet.
+  - Balises Open Graph + Twitter Card avec `og-preview.png` 1200×630.
 - **Ce qui reste faible / non testé :**
-  - Combat encore simple (pas de bouclier actif ni de coup chargé).
-  - Transition entre salles par fondu rapide (pas encore de glissement de caméra style Zelda SNES).
-  - Non testé sur le vrai Samsung Galaxy S20 FE, audio non écouté à l'oreille, plein écran Android / rotation physique non testés.
+  - Combat simple (pas de bouclier ni de coup chargé).
+  - Transitions de salle en fondu, pas de glissement de caméra façon Zelda.
+  - Pas testé sur le vrai Samsung Galaxy S20 FE ; audio non écouté à l'oreille.
 
 ## Ressources et licences
 - Base clonée localement : `devshareacademy/phaser-zelda-like-tutorial` (MIT).
-- Moteur : Phaser 3.90 vendored (`vendor/phaser.min.js`, MIT).
-- Pad tactile : module partagé `/workspace/shared/touch-controls/` (copié dans `vendor/touch-controls/`).
-- Sprites & tuiles 16-bit : générés sur mesure (`tools/gen_sprites.py`, `tools/refine_sprites.py`).
+- Moteur : Phaser 3.90 (`vendor/phaser.min.js`, MIT).
+- Pad tactile : `/workspace/shared/touch-controls/` copié dans `vendor/touch-controls/`.
+- Sprites et tuiles : `tools/gen_sprites.py`, `tools/refine_sprites.py`.
 - Police : *Press Start 2P* (OFL 1.1).
-- Audio : synthétiseur Web Audio procédural (`js/audio.js`).
+- Audio : `js/audio.js` (Web Audio procédural).
+- Aperçu social : `og-preview.png` (1200×630), généré par `tools/make_og.py`.
 
 ## Prochaines idées (après validation de Pascal)
-1. Glissement de caméra fluide entre les salles (style ALttP).
-2. Bouclier actif (parer les projectiles) + attaque tournoyante chargée.
-3. Mini-boss de fin de temple + 2e donjon (Jardin des Oliviers / Catacombes).
-4. Publication GitHub Pages + PWA / service worker une fois le go donné.
+1. Glissement de caméra entre les salles.
+2. Bouclier et attaque tournoyante chargée.
+3. Mini-boss et deuxième donjon.
+4. Carte sur le Portail PassCool (APP, via Chef de cabinet).

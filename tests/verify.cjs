@@ -105,8 +105,13 @@ async function navigateTo(page, targetX, targetY, maxSteps = 45) {
 }
 
 async function main() {
-  const { srv, port } = await startServer();
-  const baseUrl = `http://127.0.0.1:${port}/`;
+  const LIVE_URL = process.argv[2] && /^https?:/.test(process.argv[2]) ? process.argv[2] : null;
+  const local = LIVE_URL ? null : await startServer();
+  const srv = local ? local.srv : { close() {} };
+  const baseUrl = LIVE_URL || `http://127.0.0.1:${local.port}/`;
+  const shotDir = LIVE_URL ? path.join(PREVIEWS, 'live') : PREVIEWS;
+  fs.mkdirSync(shotDir, { recursive: true });
+  console.log('Testing', baseUrl);
   const browser = await chromium.launch({
     executablePath: '/usr/bin/google-chrome',
     args: ['--use-gl=angle', '--use-angle=swiftshader', '--no-sandbox'],
@@ -347,6 +352,7 @@ async function main() {
     }
     await sleep(350);
     await pPage.screenshot({ path: path.join(PREVIEWS, 'mobile-portrait-412x915-temple.png') });
+    if (LIVE_URL) await pPage.screenshot({ path: path.join(shotDir, 'live-portrait-412x915.png') });
     await pCtx.close();
 
     // =========================================================================
@@ -391,6 +397,7 @@ async function main() {
     }
     await sleep(350);
     await lPage.screenshot({ path: path.join(PREVIEWS, 'mobile-landscape-915x412-temple.png') });
+    if (LIVE_URL) await lPage.screenshot({ path: path.join(shotDir, 'live-landscape-915x412.png') });
     await lCtx.close();
 
     // Console & network errors check
